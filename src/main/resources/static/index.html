@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecommerce Storefront</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <nav class="topbar">
+                <div class="brand">
+                    <span class="brand-mark">E</span>
+                    <div>
+                        <p class="eyebrow">Spring Boot + Vanilla JS</p>
+                        <h1>Storefront</h1>
+                    </div>
+                </div>
+                <a class="topbar-link" href="#catalog">Browse catalog</a>
+            </nav>
+
+            <section class="hero-grid">
+                <div class="hero-copy">
+                    <p class="section-label">Frontend starter</p>
+                    <h2>Static HTML, CSS, and JavaScript wired to your live product APIs.</h2>
+                    <p class="hero-text">
+                        This page fetches categories and products from your backend, supports keyword search,
+                        category filtering, paging, and shows a selected product preview.
+                    </p>
+
+                    <form class="search-panel" id="search-form">
+                        <label class="search-field">
+                            <span class="sr-only">Search products</span>
+                            <input id="search-input" type="search" placeholder="Search products or SKU">
+                        </label>
+                        <button type="submit">Search</button>
+                    </form>
+
+                    <div class="hero-stats">
+                        <article>
+                            <strong id="stat-products">0</strong>
+                            <span>products loaded</span>
+                        </article>
+                        <article>
+                            <strong id="stat-categories">0</strong>
+                            <span>categories found</span>
+                        </article>
+                        <article>
+                            <strong>GET</strong>
+                            <span>`/api/products`</span>
+                        </article>
+                    </div>
+                </div>
+
+                <aside class="hero-card" id="featured-card">
+                    <p class="section-label">Selected product</p>
+                    <div id="featured-content" class="featured-empty">
+                        Pick a product card to inspect its details here.
+                    </div>
+                </aside>
+            </section>
+        </header>
+
+        <main id="catalog" class="content">
+            <section class="filters-card">
+                <div class="filters-head">
+                    <div>
+                        <p class="section-label">Filters</p>
+                        <h3>Shop by category</h3>
+                    </div>
+                    <p id="results-summary" class="results-summary">Loading catalog...</p>
+                </div>
+
+                <div id="category-filters" class="chip-row">
+                    <button class="chip active" data-category="">All products</button>
+                </div>
+            </section>
+
+            <section id="status-banner" class="status-banner" hidden></section>
+
+            <section class="catalog-layout">
+                <div id="product-grid" class="product-grid" aria-live="polite"></div>
+
+                <aside class="catalog-side">
+                    <div class="mini-panel">
+                        <p class="section-label">Quick notes</p>
+                        <ul>
+                            <li>Public data comes from your existing Spring Boot APIs.</li>
+                            <li>Protected flows like cart and orders can be added next.</li>
+                            <li>Static files live in `src/main/resources/static`.</li>
+                        </ul>
+                    </div>
+
+                    <div class="mini-panel">
+                        <p class="section-label">Pagination</p>
+                        <div class="pager">
+                            <button id="prev-page" type="button">Previous</button>
+                            <span id="page-indicator">Page 1</span>
+                            <button id="next-page" type="button">Next</button>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+        </main>
+    </div>
+
+    <template id="product-card-template">
+        <article class="product-card">
+            <div class="product-media"></div>
+            <div class="product-body">
+                <div class="product-meta">
+                    <span class="product-category"></span>
+                    <span class="product-sku"></span>
+                </div>
+                <h3 class="product-name"></h3>
+                <p class="product-description"></p>
+                <div class="product-footer">
+                    <strong class="product-price"></strong>
+                    <button class="ghost-button" type="button">View details</button>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <script src="/app.js"></script>
+</body>
+</html>
